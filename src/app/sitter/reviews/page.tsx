@@ -14,37 +14,60 @@ export default function SitterReviewsPage() {
                 </div>
             </header>
 
-            <main className="container mx-auto px-4 py-6 max-w-xl space-y-6">
-                <div className="bg-card rounded-2xl p-6 text-center border border-border shadow-sm">
-                    <h2 className="text-5xl font-black text-primary">4.9</h2>
-                    <div className="flex justify-center gap-1 text-yellow-400 my-2">
-                        <Star className="w-6 h-6 fill-current" />
-                        <Star className="w-6 h-6 fill-current" />
-                        <Star className="w-6 h-6 fill-current" />
-                        <Star className="w-6 h-6 fill-current" />
-                        <Star className="w-6 h-6 fill-current" />
+            <main className="container mx-auto px-4 py-6 max-w-2xl">
+                {/* Header Stats */}
+                <div className="bg-card p-6 rounded-2xl border border-border shadow-sm mb-6 flex items-center justify-between">
+                    <div>
+                        <h1 className="text-4xl font-black text-foreground">4.9</h1>
+                        <div className="flex text-yellow-400 gap-1 my-1">
+                            <Star className="w-4 h-4 fill-current" />
+                            <Star className="w-4 h-4 fill-current" />
+                            <Star className="w-4 h-4 fill-current" />
+                            <Star className="w-4 h-4 fill-current" />
+                            <Star className="w-4 h-4 fill-current" />
+                        </div>
+                        <p className="text-xs text-muted-foreground">Based on 124 reviews</p>
                     </div>
-                    <p className="text-muted-foreground font-medium">Based on 124 reviews</p>
+                    <div className="flex flex-col gap-1 items-end">
+                        <div className="flex items-center gap-2 text-sm">
+                            <span className="text-muted-foreground">5 stars</span>
+                            <div className="w-24 h-2 bg-secondary rounded-full overflow-hidden"><div className="w-[90%] h-full bg-yellow-400"></div></div>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                            <span className="text-muted-foreground">4 stars</span>
+                            <div className="w-24 h-2 bg-secondary rounded-full overflow-hidden"><div className="w-[8%] h-full bg-yellow-400"></div></div>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm">
+                            <span className="text-muted-foreground">3 stars</span>
+                            <div className="w-24 h-2 bg-secondary rounded-full overflow-hidden"><div className="w-[2%] h-full bg-yellow-400"></div></div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="space-y-4">
-                    {[1, 2, 3].map(i => (
-                        <div key={i} className="bg-card p-5 rounded-2xl border border-border">
-                            <div className="flex justify-between items-start mb-2">
-                                <div className="flex items-center gap-2">
-                                    <div className="w-8 h-8 bg-secondary rounded-full"></div>
-                                    <span className="font-bold font-sm">Sarah C.</span>
+                    {[1, 2, 3, 4].map((i) => (
+                        <div key={i} className="bg-card p-5 rounded-2xl border border-border shadow-sm">
+                            <div className="flex justify-between items-start mb-3">
+                                <div className="flex gap-3">
+                                    <div className="w-10 h-10 rounded-full bg-secondary overflow-hidden">
+                                        <img src={`https://i.pravatar.cc/100?img=${i + 20}`} className="w-full h-full object-cover" />
+                                    </div>
+                                    <div>
+                                        <h4 className="font-bold text-sm">Customer {i}</h4>
+                                        <p className="text-xs text-muted-foreground">Oct {20 - i}, 2024</p>
+                                    </div>
                                 </div>
-                                <span className="text-xs text-muted-foreground">2 days ago</span>
+                                <div className="flex text-yellow-400 text-xs gap-0.5">
+                                    <Star className="w-3 h-3 fill-current" />
+                                    <Star className="w-3 h-3 fill-current" />
+                                    <Star className="w-3 h-3 fill-current" />
+                                    <Star className="w-3 h-3 fill-current" />
+                                    <Star className="w-3 h-3 fill-current" />
+                                </div>
                             </div>
-                            <div className="flex text-yellow-400 w-3 h-3 gap-0.5 mb-2">
-                                <Star className="fill-current" />
-                                <Star className="fill-current" />
-                                <Star className="fill-current" />
-                                <Star className="fill-current" />
-                                <Star className="fill-current" />
-                            </div>
-                            <p className="text-sm text-foreground/90">Jane was amazing with Luna! She sent lots of updates and photos. Highly recommended.</p>
+                            <p className="text-sm text-foreground/80 leading-relaxed">
+                                "Jane was amazing with our pup! She sent lots of photos and kept us updated. Would definitely book again."
+                            </p>
                         </div>
                     ))}
                 </div>

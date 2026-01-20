@@ -1,8 +1,8 @@
 
 import Link from "next/link";
-import { ArrowLeft, Calendar, User, CheckCircle, Upload, MessageSquare } from "lucide-react";
+import { ArrowLeft, Clock, CheckCircle, MapPin, Phone, MessageSquare, Play, Upload } from "lucide-react";
 
-export default function SitterJobDetailPage({ params }: { params: { id: string } }) {
+export default function SitterBookingDetailPage({ params }: { params: { id: string } }) {
     return (
         <div className="min-h-screen bg-secondary/30 pb-24">
             <header className="bg-card border-b border-border sticky top-0 z-30">
@@ -10,63 +10,90 @@ export default function SitterJobDetailPage({ params }: { params: { id: string }
                     <Link href="/sitter/bookings" className="p-2 -ml-2 hover:bg-secondary rounded-full transaction-colors">
                         <ArrowLeft className="w-5 h-5" />
                     </Link>
-                    <h1 className="font-bold text-lg">Job Details</h1>
+                    <div>
+                        <p className="text-xs text-muted-foreground">Order #B-1024</p>
+                        <h1 className="font-bold text-lg">Drop-in Visit</h1>
+                    </div>
+                    <span className="ml-auto px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold">IN PROGRESS</span>
                 </div>
             </header>
 
-            <main className="container mx-auto px-4 py-6 max-w-xl space-y-6">
-                {/* Pet Info */}
-                <div className="bg-card rounded-2xl p-6 border border-border shadow-sm flex gap-4">
-                    <div className="w-20 h-20 rounded-xl bg-secondary overflow-hidden shrink-0">
-                        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=200&auto=format&fit=crop" className="w-full h-full object-cover" />
-                    </div>
+            <main className="container mx-auto px-4 py-6 max-w-2xl space-y-6">
+
+                {/* Action Floater */}
+                <div className="bg-primary text-primary-foreground rounded-2xl p-6 shadow-lg flex items-center justify-between">
                     <div>
-                        <h2 className="font-bold text-xl">Luna</h2>
-                        <p className="text-muted-foreground text-sm">Cat • 2 Years</p>
-                        <p className="text-orange-600 text-xs font-bold mt-2 bg-orange-100 px-2 py-0.5 rounded-md inline-block">Special Diet</p>
+                        <p className="font-bold text-lg">Ongoing Job</p>
+                        <p className="text-sm opacity-90">Started 15 mins ago</p>
                     </div>
-                </div>
-
-                {/* Job Actions */}
-                <div className="grid grid-cols-2 gap-4">
-                    <button className="py-4 bg-green-500 text-white rounded-2xl font-bold shadow-lg hover:brightness-110 flex flex-col items-center gap-2">
-                        <CheckCircle className="w-6 h-6" /> Start Job
+                    <button className="px-6 py-3 bg-white text-primary font-bold rounded-xl shadow-sm hover:bg-gray-50 flex items-center gap-2">
+                        Finish Job
                     </button>
-                    <Link href="/sitter/chat/1" className="py-4 bg-card border border-border rounded-2xl font-bold hover:bg-secondary flex flex-col items-center gap-2">
-                        <MessageSquare className="w-6 h-6 text-primary" /> Chat Owner
-                    </Link>
                 </div>
 
-                {/* Info Cards */}
-                <div className="space-y-4">
-                    <div className="bg-card p-4 rounded-xl border border-border">
-                        <h3 className="font-bold text-sm text-muted-foreground uppercase mb-2">Service</h3>
-                        <div className="flex items-center gap-2">
-                            <Calendar className="w-5 h-5 text-primary" />
-                            <span className="font-bold">Drop-in Visit • Today, 2:00 PM</span>
+                {/* Pet Info */}
+                <section className="bg-card rounded-2xl p-6 border border-border shadow-sm">
+                    <h3 className="font-bold text-lg mb-4">Pet to Care</h3>
+                    <div className="flex items-center gap-4">
+                        <div className="w-16 h-16 rounded-xl overflow-hidden bg-secondary">
+                            <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?q=80&w=200&auto=format&fit=crop" alt="Luna" className="w-full h-full object-cover" />
+                        </div>
+                        <div className="flex-1">
+                            <h4 className="font-bold text-xl">Luna</h4>
+                            <p className="text-sm text-muted-foreground">Cat • 2 Years</p>
+                        </div>
+                        <Link href="/pets/1" className="text-primary font-bold text-sm">View Profile</Link>
+                    </div>
+                    <div className="mt-4 bg-orange-100/50 p-3 rounded-xl border border-orange-100 text-orange-800 text-sm">
+                        <strong>Note:</strong> Litter box is in the laundry room. Treats are in the top jar.
+                    </div>
+                </section>
+
+                {/* Tasks / Checklist */}
+                <section className="bg-card rounded-2xl p-6 border border-border shadow-sm">
+                    <h3 className="font-bold text-lg mb-4">Tasks</h3>
+                    <div className="space-y-3">
+                        <label className="flex items-center gap-3 p-3 bg-secondary/50 rounded-xl cursor-pointer">
+                            <input type="checkbox" className="w-5 h-5 rounded-md accent-primary" />
+                            <span className="font-medium">Refill food bowl</span>
+                        </label>
+                        <label className="flex items-center gap-3 p-3 bg-secondary/50 rounded-xl cursor-pointer">
+                            <input type="checkbox" className="w-5 h-5 rounded-md accent-primary" />
+                            <span className="font-medium">Clean litter box</span>
+                        </label>
+                        <label className="flex items-center gap-3 p-3 bg-secondary/50 rounded-xl cursor-pointer">
+                            <input type="checkbox" className="w-5 h-5 rounded-md accent-primary" />
+                            <span className="font-medium">Playtime (15 mins)</span>
+                        </label>
+                    </div>
+                </section>
+
+                {/* Job Report */}
+                <section className="bg-card rounded-2xl p-6 border border-border shadow-sm">
+                    <h3 className="font-bold text-lg mb-4">Job Report</h3>
+                    <textarea placeholder="Write a summary of your visit..." className="w-full p-4 rounded-xl bg-secondary min-h-[100px] mb-4 outline-none focus:ring-2 ring-primary/20"></textarea>
+
+                    <div className="grid grid-cols-2 gap-4">
+                        <button className="flex flex-col items-center justify-center gap-2 h-24 bg-secondary rounded-xl text-muted-foreground hover:bg-secondary/80 border-2 border-dashed border-border hover:border-primary/50 transition-colors">
+                            <Upload className="w-6 h-6" />
+                            <span className="text-xs font-bold">Add Photo</span>
+                        </button>
+                        <div className="h-24 bg-secondary rounded-xl overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=200&auto=format&fit=crop" className="w-full h-full object-cover" />
                         </div>
                     </div>
+                </section>
 
-                    <div className="bg-card p-4 rounded-xl border border-border">
-                        <h3 className="font-bold text-sm text-muted-foreground uppercase mb-2">Location</h3>
-                        <p>123 Sukhumvit Soi 39, Bangkok</p>
-                        <button className="text-primary text-sm font-bold mt-1">Open in Maps</button>
-                    </div>
+                {/* Owner Info */}
+                <section className="flex gap-4">
+                    <Link href="/sitter/chat/1" className="flex-1 py-4 bg-white border border-border rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-gray-50">
+                        <MessageSquare className="w-5 h-5 text-primary" /> Chat
+                    </Link>
+                    <button className="flex-1 py-4 bg-white border border-border rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-gray-50">
+                        <Phone className="w-5 h-5 text-primary" /> Call
+                    </button>
+                </section>
 
-                    <div className="bg-card p-4 rounded-xl border border-border">
-                        <h3 className="font-bold text-sm text-muted-foreground uppercase mb-2">Instructions</h3>
-                        <p className="text-sm">Key is under the mat. Luna needs to be fed half a can of wet food. Please check the litter box.</p>
-                    </div>
-                </div>
-
-                {/* Report Section */}
-                <div className="bg-card rounded-2xl p-6 border border-border">
-                    <h2 className="font-bold text-lg mb-4">Care Report</h2>
-                    <div className="border-2 border-dashed border-border rounded-xl p-8 flex flex-col items-center justify-center text-muted-foreground bg-secondary/30">
-                        <Upload className="w-8 h-8 mb-2" />
-                        <p className="text-sm font-medium">Upload Photo/Video</p>
-                    </div>
-                </div>
             </main>
         </div>
     );

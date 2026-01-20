@@ -18,7 +18,7 @@ export default function Home() {
           <div className="hidden md:flex items-center gap-8 font-medium text-sm text-foreground/80">
             <Link href="/sitters" className="hover:text-primary transition-colors">Find a Sitter</Link>
             <Link href="/register" className="hover:text-primary transition-colors">Become a Sitter</Link>
-            <Link href="#about" className="hover:text-primary transition-colors">About Us</Link>
+            <Link href="/onboarding" className="hover:text-primary transition-colors">About Us</Link>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/login" className="hidden md:block font-bold hover:text-primary transition-colors">Log In</Link>
@@ -30,7 +30,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section - Asymmetrical & Dynamic */}
-      <section className="relative pt-16 pb-10 lg:pt-20 lg:pb-16 px-6">
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6">
         {/* Decorative Background Blob */}
         <div className="absolute top-0 right-0 w-[50rem] h-[50rem] bg-orange-200/40 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 -z-10"></div>
         <div className="absolute bottom-0 left-0 w-[40rem] h-[40rem] bg-blue-100/40 rounded-full blur-[80px] translate-y-1/2 -translate-x-1/4 -z-10"></div>
@@ -253,7 +253,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="relative">
-            <img src="https://images.unsplash.com/photo-1544376798-89aa6b82c6cd?q=80&w=1000&auto=format&fit=crop" className="rounded-[2.5rem] shadow-2xl skew-y-3 hover:skew-y-0 transition-transform duration-700 w-full object-cover h-[500px]" alt="Safety First" />
+            <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=800&auto=format&fit=crop" className="rounded-[2.5rem] shadow-2xl skew-y-3 hover:skew-y-0 transition-transform duration-700" />
           </div>
         </div>
       </section>
